@@ -65,6 +65,36 @@ pareto_inferencia = extrair_pareto(resultados, "tempo_inferencia")
 fig,(ax1, ax2) = plt.subplots(1, 2, figsize=(16,7))
 fig.suptitle("Fronteira de Pareto")
 
-# Gráfico 1: Treinamento
-ax1.scatter([r["tempo_treino"] for r in resultados], [r["acuracia"] for r in resultados])
-ax1.plot([r["tempo_treino"]])
+# --- Gráfico 1: Treinamento ---
+ax1.scatter([r['tempo_treino'] for r in resultados], [r['acuracia'] for r in resultados], 
+            color='blue', s=80, alpha=0.5)
+ax1.plot([r['tempo_treino'] for r in pareto_treino], [r['acuracia'] for r in pareto_treino], 
+         color='red', marker='o', linestyle='-', linewidth=2, label='Fronteira de Pareto')
+
+for r in resultados:
+    ax1.annotate(r['nome'], (r['tempo_treino'], r['acuracia']), 
+                 textcoords="offset points", xytext=(8,-5), ha='left', fontsize=8)
+
+ax1.set_title('Fase de Treinamento', fontsize=14)
+ax1.set_xlabel('Tempo (segundos)', fontsize=12)
+ax1.set_ylabel('Acurácia', fontsize=12)
+ax1.grid(True, linestyle='--', alpha=0.6)
+ax1.legend(loc='lower right')
+
+# --- Gráfico 2: Inferência ---
+ax2.scatter([r['tempo_inferencia'] for r in resultados], [r['acuracia'] for r in resultados], 
+            color='green', s=80, alpha=0.5)
+ax2.plot([r['tempo_inferencia'] for r in pareto_inferencia], [r['acuracia'] for r in pareto_inferencia], 
+         color='orange', marker='o', linestyle='-', linewidth=2, label='Fronteira de Pareto')
+
+for r in resultados:
+    ax2.annotate(r['nome'], (r['tempo_inferencia'], r['acuracia']), 
+                 textcoords="offset points", xytext=(8,-5), ha='left', fontsize=8)
+
+ax2.set_title('Fase de Inferência (20.000 amostras)', fontsize=14)
+ax2.set_xlabel('Tempo (segundos)', fontsize=12)
+ax2.grid(True, linestyle='--', alpha=0.6)
+ax2.legend(loc='lower right')
+
+plt.tight_layout()
+plt.show()
